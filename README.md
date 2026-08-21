@@ -109,7 +109,7 @@ elevated and that check is not running.
 
 ---
 
-## Limitations - be honest about these
+## Limitations
 
 - **Not an antivirus.** Detection beyond Defender is heuristic: it flags file
   *shapes* that malware commonly uses, not malicious behaviour. A signed,
@@ -123,9 +123,7 @@ elevated and that check is not running.
 
 ---
 
-## Does this interfere with anything?
-
-Asked before installing, answered honestly.
+## What this interferes with
 
 ### No effect
 
@@ -136,10 +134,9 @@ Asked before installing, answered honestly.
   as *Fixed*, so the removable-media rule does not apply to any of them.
 - **Windows Update, drivers, existing Defender exclusions.** Unchanged.
 
-### Real friction, by design
+### Real friction
 
-- **Portable apps on a USB stick will be blocked** if unsigned. That is the
-  feature working. If you need one: plug in, copy to the internal disk, run it
+- **Portable apps on a USB stick will be blocked** if unsigned. If you need one: plug in, copy to the internal disk, run it
   there. Or set that rule to `AuditMode` for the session.
 - **No AutoPlay prompt** when you plug in a phone, camera or SD card. No more
   "Import photos" dialog - open Explorer instead. This is the change you are
