@@ -1,0 +1,10 @@
+# Runtime output. The log lives in C:\ProgramData\UsbGuard and never belongs here,
+# but a copy pulled in for inspection would, so exclude the shape.
+*.log
+usb-guard.log
+
+# Windows and editor noise
+Thumbs.db
+desktop.ini
+*.lnk
+.vscode/
