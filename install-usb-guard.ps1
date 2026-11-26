@@ -72,7 +72,13 @@ try {
     $lnk.IconLocation     = "$env:SystemRoot\System32\shell32.dll,7"   # removable drive icon
     $lnk.Description      = 'Scan or format a USB drive, view the USB Guard log'
     $lnk.Save()
-    Write-Host "desktop shortcut: $lnkPath" -ForegroundColor Green
+    # Mark the shortcut "Run as administrator" (LinkFlags bit RunAsUser, 0x2000). The console
+    # self-elevates anyway, but doing it from a normal window opened a SECOND, unnamed console
+    # first, then the elevated one - a flash that looked like something unauthorised running
+    # (2026-10-02). With the flag set there is one UAC prompt and one window.
+    $b = [IO.File]::ReadAllBytes($lnkPath); $b[0x15] = $b[0x15] -bor 0x20
+    [IO.File]::WriteAllBytes($lnkPath, $b)
+    Write-Host "desktop shortcut: $lnkPath (runs as administrator)" -ForegroundColor Green
 } catch {
     Write-Host "could not create desktop shortcut: $($_.Exception.Message)" -ForegroundColor Yellow
     Write-Host "run the console manually: $console" -ForegroundColor Yellow

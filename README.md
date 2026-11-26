@@ -188,6 +188,11 @@ Unregister-ScheduledTask -TaskName 'USB Guard' -Confirm:$false
 `usb-guard-console.ps1`, opened by the **USB Guard** desktop shortcut. It
 self-elevates, since scanning and formatting both need administrator.
 
+The shortcut is marked **Run as administrator**, so it opens one elevated window titled
+**USB Guard**. Before 2026-10-02 it opened a normal console first, which relaunched itself elevated:
+two windows, the second titled only with the path to powershell.exe, which looked like something
+unidentified running. The self-elevation is still there as a fallback if the flag is ever lost.
+
 ```
   1) Scan a drive
   2) Format a drive   (NTFS / FAT32 / exFAT)

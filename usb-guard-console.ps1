@@ -16,6 +16,10 @@ if (-not (New-Object Security.Principal.WindowsPrincipal($id)).IsInRole(
     exit
 }
 
+# A named window. Without this the title is the path to powershell.exe, which on its own looks
+# like something unidentified running (2026-10-02).
+$Host.UI.RawUI.WindowTitle = 'USB Guard'
+
 $ErrorActionPreference = 'Continue'
 $ScanScript = Join-Path $PSScriptRoot 'usb-guard.ps1'
 $LogFile    = Join-Path $env:ProgramData 'UsbGuard\usb-guard.log'
